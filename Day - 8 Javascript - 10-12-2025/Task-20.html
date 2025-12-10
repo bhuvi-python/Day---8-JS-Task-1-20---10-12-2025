@@ -1,0 +1,27 @@
+ <!DOCTYPE html>
+<html>
+<body>
+
+<h3>Convert JSON to JavaScript Object</h3>
+
+<p id="output"></p>
+
+<script>
+// 1️⃣ A JSON string (usually retrieved from LocalStorage or server)
+let jsonString = '{"name":"Bhuvi","age":21,"city":"Chennai"}';
+
+// 2️⃣ Convert JSON string → JavaScript object
+let userObject = JSON.parse(jsonString);
+
+// 3️⃣ Use the object
+document.getElementById("output").textContent =
+    "Name: " + userObject.name +
+    ", Age: " + userObject.age +
+    ", City: " + userObject.city;
+
+console.log(userObject); // For checking in console
+</script>
+
+</body>
+</html>
+

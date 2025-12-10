@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webstorage and DOM Task</title>
+</head>
+ <body>
+<!--Task - 1 Change the background color of the page using a button click-->
+    
+    <button onclick="changebackgroundcolor()">Change BG Color</button><br><hr>
+
+<!-- Task - 2 Change the text of a paragraph using a button.  -->
+     <p id="stylepara">Welcome!!</p>
+    <button onclick="changetext()">Change Text</button><br><hr>
+
+<!-- Task - 3 Hide and show an element using a toggle button. -->
+
+     <div id="togglebox">I will hide and show using toggle button</div>
+     <button onclick="togglebox()">ToggleBox</button><br><hr>
+
+<!-- Task - 4 Create a new list item dynamically.-->
+       <ul id="mylist">
+        <li>Python</li>
+        <li>javascript</li>
+       </ul>    
+       <button onclick="additem()">Add List Item</button><br><hr>
+
+<!-- Task - 5 Remove a specific item from a list-->
+        <ul id="removelist">
+            <li>Python</li>
+            <li>javascript</li>
+            <li>CSS</li>
+            <li>C++</li>
+       </ul>    
+       <button onclick="removeitem()">Remove List Item</button><br><hr>
+
+  <!-- Task - 6 Change the font size of a paragraph when a button is clicked.-->
+          <p id="stylefontsize">Welcome to Java script</p>
+          <button onclick="Changefontsize()">Change Font Size</button><br><hr>
+            
+  <!-- Task - 7 Change the text color of all paragraphs using querySelectorAll()..-->
+          <p class="textcolor">First Text</p>
+          <p class="textcolor">Second Text</p>
+          <p class="textcolor">third text</p>
+          <button onclick="changetextcolor()">Change Text color</button><br><hr>
+
+<!-- Task - 8 Add a border to an image when hovered-->
+        <img id="imgborder"src="forestpath.jpg" alt = "logo"><br><hr>
+
+<!-- Task - 9 Display an alert message when a button is clicked.-->
+        <button onclick="alertmsg()">Alert Message</button><br><hr>
+
+<!-- Task - 10 Toggle between two different text contents-->
+        <p id="toggle-diff">First Content Text</p>
+        <button onclick="toggledifferent()">Toggle-different Text</button><br><hr>
+<!-- Task - 11 Save and load dark/light mode settings using LocalStorage -->
+        <button onclick="toggleTheme()">Toggle Dark/Light Mode</button>
+
+<!-- Task - 13 Implement a shopping cart that remembers selected items using  LocalStorage -->
+
+        <h2>Simple Shopping Cart (LocalStorage)</h2>
+
+        <!--Product List -->
+        <button onclick="addToCart('Apple')">Add Apple</button>
+        <button onclick="addToCart('Banana')">Add Banana</button>
+        <button onclick="addToCart('Orange')">Add Orange</button>
+
+        <h3>Your Cart:</h3>
+        <ul id="cartList"></ul>
+
+   <!-- Task - 14 Store and retrieve session-based login status using SessionStorage.-->       
+          <p id="status"></p>
+
+          <button onclick="login()">Login</button>
+          <button onclick="logout()">Logout</button><br><hr>
+  <!--Task - 15 Save form input values temporarily in SessionStorage and restore on page reload.-->
+  
+            <label>Name:</label>
+            <input type="text" id="name"><br><br>
+
+            <label>Email:</label>
+            <input type="email" id="email"><br><br>
+
+            <label>City:</label>
+            <input type="text" id="city"><br><br>
+
+<!-- Task - 16 Store last visited page in LocalStorage and display it on the next visit.-->
+                          
+              <h2>Last Visited Page</h2>
+
+              <p id="lastPageInfo">Loading...</p><br><hr>
+
+
+<!-- Task - 17 Implement a simple click counter using LocalStorage.-->
+            
+             <h2>Click Counter Using LocalStorage</h2>
+
+            <p>Button clicked: <span id="count">0</span> times</p>
+
+            <button onclick="increaseCount()">Click Me</button><br><hr>
+          
+<!-- Task - 18 Save and retrieve a to-do list using LocalStorage with JSON -->
+          <h2>To-Do List (Saved with LocalStorage + JSON)</h2>
+
+          <input type="text" id="todoInput" placeholder="Enter a task">
+          <button onclick="addTodo()">Add</button>
+
+          <h3>Your Tasks:</h3>
+          <ul id="todoList"></ul>
+
+
+
+
+
+  <script>
+   // Task - 1 Change the background color of the page using a button click
+
+          function changebackgroundcolor()
+          {
+            document.body.style.backgroundColor="green";
+          }
+
+  //Task - 2 Change the text of a paragraph using a button. 
+       
+         function changetext()
+         {
+           document.getElementById("stylepara").textContent="Text has changed now!!";
+          }
+
+  //Task - 3 Hide and show an element using a toggle button
+
+           function togglebox()
+           {
+                let box=document.getElementById("togglebox");
+                if(box.style.display==="none")
+              {
+                box.style.display="block";
+              }
+              else{
+                box.style.display="none";
+              }
+           }
+  //Task - 4 Create a new list item dynamically.
+       function additem()
+       {
+        let newitem =  document.createElement("li");
+        newitem.textContent="html";
+        document.getElementById("mylist").appendChild(newitem);
+       }
+  //Task - 5 Remove a specific item from a list
+      function removeitem()
+      {
+          let rlist=document.getElementById("removelist");
+          if(rlist.lastElementChild)
+          {
+            rlist.removeChild(rlist.lastElementChild);
+          }
+      }
+  //Task - 6 Change the font size of a paragraph when a button is clicked.
+       function Changefontsize()
+       {
+        let textsize=document.getElementById("stylefontsize");
+        textsize.style.fontSize="30px";
+       }
+  //Task - 7 Change the text color of all paragraphs using querySelectorAll()
+         function changetextcolor()
+         {
+          let tcolor = document.querySelectorAll(".textcolor");
+           tcolor.forEach(function(item)
+           {
+            item.style.color="blue";
+           });
+         }
+  //Task - 8 Add a border to an image when hovered
+        let image = document.getElementById("imgborder");
+        image.addEventListener("mouseover", 
+        function() 
+        {
+        image.style.border = "10px solid red";
+        });
+
+        image.addEventListener("mouseout", 
+        function() 
+        {
+            image.style.border = "none";
+        });
+  //Task - 9 Display an alert message when a button is clicked.
+        function alertmsg()
+        {
+          alert("This is an alert message");
+        }
+  //Task - 10 Toggle between two different text contents
+          function toggledifferent()
+          {
+            let toggletext=document.getElementById("toggle-diff");
+            if(toggletext.textContent === "First Content Text")
+          {
+            toggletext.textContent = "Second Content Text";
+          }
+          else
+          {
+             toggletext.textContent = "First Content Text";
+          }
+          }
+  //Task - 11 Store and retrieve a username using LocalStorage.
+
+           localStorage.setItem("name","bhuvi");
+           localStorage.setItem("name1","Ruthvhik");
+           let data=localStorage.getItem("name");
+           console.log(data);
+          
+//Task - 12 Save and load dark/light mode settings using LocalStorage
+ 
+    
+    // Load stored theme when page opens
+    let savedTheme = localStorage.getItem("theme");
+
+    // Apply theme based only on JavaScript
+    if (savedTheme === "dark") {
+        document.body.style.backgroundColor = "black";
+        document.body.style.color = "white";
+    } else {
+        document.body.style.backgroundColor = "white";
+        document.body.style.color = "black";
+    }
+
+    //Toggle Theme
+    function toggleTheme()
+    {
+
+        // If current mode is LIGHT → change to DARK
+        if (document.body.style.backgroundColor === "white" || document.body.style.backgroundColor === "") {
+
+            document.body.style.backgroundColor = "black";
+            document.body.style.color = "white";
+            localStorage.setItem("theme", "dark");   // Save in LocalStorage
+
+        } else { // DARK → LIGHT
+
+            document.body.style.backgroundColor = "white";
+            document.body.style.color = "black";
+            localStorage.setItem("theme", "light");  // Save in LocalStorage
+        }
+    }
+    
+//Task - 13 Implement a shopping cart that remembers selected items using  LocalStorage
+         
+        // Load cart from LocalStorage OR create empty array
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Display items on page load
+        displayCart();
+
+        // Add item into cart
+        function addToCart(itemName) 
+        {
+            cart.push(itemName);
+
+            // Save in LocalStorage
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            // Update display
+            displayCart();
+        }
+
+        // Display cart items
+        function displayCart() 
+        {
+            let list = document.getElementById("cartList");
+            list.innerHTML = "";   // Clear old list
+
+            cart.forEach(function(item, index) 
+            {
+                let li = document.createElement("li");
+                li.textContent = item + " ";
+
+                // Remove button
+                let btn = document.createElement("button");
+                btn.textContent = "Remove";
+                btn.onclick = function() 
+                {
+                    removeItem(index);
+                };
+
+                li.appendChild(btn);
+                list.appendChild(li);
+            });
+        }
+
+        // Remove specific item
+        function removeItem(index) {
+            cart.splice(index, 1);
+
+            // Update LocalStorage
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            // Refresh display
+            displayCart();
+        } 
+       
+  //Task - 14 Store and retrieve session-based login status using SessionStorage    
+            // Check login status on page load
+            if (sessionStorage.getItem("loggedIn") === "true") {
+                document.getElementById("status").textContent = "User is Logged In ✔️";
+            } else {
+                document.getElementById("status").textContent = "User is Logged Out ❌";
+            }
+
+            // LOGIN function
+            function login() {
+                sessionStorage.setItem("loggedIn", "true");
+                document.getElementById("status").textContent = "User is Logged In ✔️";
+            }
+
+            // LOGOUT function
+            function logout() {
+                sessionStorage.removeItem("loggedIn");
+                document.getElementById("status").textContent = "User is Logged Out ❌";
+            } 
+   //Task - 15 Save form input values temporarily in SessionStorage and restore on page reload.  
+              // 1️⃣ Restore saved values on page load
+            document.getElementById("name").value  = sessionStorage.getItem("name")  || "";
+            document.getElementById("email").value = sessionStorage.getItem("email") || "";
+            document.getElementById("city").value  = sessionStorage.getItem("city")  || "";
+
+            // 2️⃣ Save values automatically when user types
+            document.getElementById("name").addEventListener("input", function() 
+            {
+                sessionStorage.setItem("name", this.value);
+            });
+
+            document.getElementById("email").addEventListener("input", function()
+             {
+                sessionStorage.setItem("email", this.value);
+            });
+
+            document.getElementById("city").addEventListener("input", function()
+             {
+                sessionStorage.setItem("city", this.value);
+            });     
+  // Task - 16  Store last visited page in LocalStorage and display it on the next visit.  
+            // -----------------------------
+            // 1️⃣ LOAD LAST VISITED PAGE
+            // -----------------------------
+            let last = localStorage.getItem("lastVisitedPage");
+
+            if (last) {
+                document.getElementById("lastPageInfo").innerHTML =
+                    "Your last visited page was:<br><strong>" + last + "</strong>";
+            } else {
+                document.getElementById("lastPageInfo").textContent =
+                    "No previous page visited yet.";
+            }
+
+            // -----------------------------
+            // 2️⃣ SAVE CURRENT PAGE AS LAST VISITED
+            // -----------------------------
+            let currentPage = window.location.href;
+            localStorage.setItem("lastVisitedPage", currentPage);
+
+  //Task - 17 Implement a simple click counter using LocalStorage.  
+            // 1️⃣ Load saved count from LocalStorage (if exists)
+          let count = localStorage.getItem("clickCount");
+
+          // Convert to number or set to 0 if null
+          count = count ? Number(count) : 0;
+
+          // Show count on page
+          document.getElementById("count").textContent = count;
+
+          // 2️⃣ Increase count when button is clicked
+          function increaseCount() {
+              count++;  // increase count
+              localStorage.setItem("clickCount", count); // save
+              document.getElementById("count").textContent = count; // update display
+          }
+//Task - 18 Save and retrieve a to-do list using LocalStorage with JSON 
+
+           // 1️⃣ Load saved list from LocalStorage
+// -------------------------
+let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+// Display tasks on page load
+displayTodos();
+
+// -------------------------
+// 2️⃣ Add new task
+// -------------------------
+function addTodo() {
+    let task = document.getElementById("todoInput").value;
+
+    if (task === "") {
+        alert("Enter a task!");
+        return;
+    }
+
+    // Add to array
+    todos.push(task);
+
+    // Save updated list to LocalStorage
+    localStorage.setItem("todos", JSON.stringify(todos));
+
+    // Update UI
+    displayTodos();
+
+    // Clear input
+    document.getElementById("todoInput").value = "";
+}
+
+        // -------------------------
+        // 3️⃣ Display tasks in list
+        // -------------------------
+        function displayTodos() {
+            let list = document.getElementById("todoList");
+            list.innerHTML = ""; // clear
+
+            todos.forEach((item, index) => {
+                let li = document.createElement("li");
+                li.textContent = item + " ";
+
+                // Remove button
+                let btn = document.createElement("button");
+                btn.textContent = "Delete";
+                btn.onclick = function() {
+                    removeTodo(index);
+                };
+
+                li.appendChild(btn);
+                list.appendChild(li);
+            });
+        }
+
+        // -------------------------
+        // 4️⃣ Remove an item
+        // -------------------------
+        function removeTodo(index) 
+        {
+            todos.splice(index, 1);
+
+            // Save updated list
+            localStorage.setItem("todos", JSON.stringify(todos));
+
+            // Refresh list
+            displayTodos();
+        }
+//Task - 19 Convert a JavaScript object to a JSON string using JSON.stringify() and store it.  
+             // 1️⃣ Create a JavaScript object
+          let user = 
+          {
+              name: "Bhuvi",
+              age: 21,
+              city: "Chennai"
+          };
+
+        // 2️⃣ Convert object → JSON string
+        let jsonString = JSON.stringify(user);
+
+        // 3️⃣ Store in LocalStorage
+        localStorage.setItem("userData", jsonString);
+
+        // 4️⃣ Retrieve stored JSON string
+        let storedJSON = localStorage.getItem("userData");
+        console.log("Stored JSON:", storedJSON);
+
+        // 5️⃣ Convert JSON back → JavaScript object
+        let obj = JSON.parse(storedJSON);
+        console.log("Converted Object:", obj);
+
+
+   
+                
+   </script>
+ </body>
+</html>
